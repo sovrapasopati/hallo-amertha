@@ -219,7 +219,7 @@ body:has(.page-fit) { overflow: hidden; height: 100%; }
   font-size: 0.95rem;
   color: rgba(26, 26, 46, 0.5);
   line-height: 1.6;
-  text-align: center;
+  text-align: justify;
   position: relative;
   z-index: 1;
 }
@@ -521,10 +521,6 @@ footer span {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-}
-@media (max-width: 480px) {
-  .quiz-grid { grid-template-columns: 1fr; }
-  .quiz-item-wide { grid-column: span 1; }
 }
 .quiz-item {
   min-height: 220px;
@@ -1078,4 +1074,9 @@ footer span {
 }
 .modal-btn-batal:hover {
   background: #e0e0e0;
+}
+
+@media (max-width: 480px) {
+  .quiz-grid { grid-template-columns: 1fr; }
+  .quiz-item-wide { grid-column: span 1; }
 }
