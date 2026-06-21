@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pesan — HALLO AMERTHA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div style="position:relative;width:100px;height:100px;display:flex;align-items:center;justify-content:center">
+        <div class="loader-spiral" style="position:absolute;inset:0"></div>
+        <div style="width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#ffe4e9,#ffd1dc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(255,182,193,0.25);position:relative;z-index:1">
+          <span style="font-size:2.2rem">💌</span>
+        </div>
+      </div>
+      <div class="loader-float">
+        <span>💌</span><span>💗</span><span>🌸</span><span>✨</span><span>🎀</span>
+      </div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="page page-fit">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+
+      <section class="cards-section">
+        <div class="heading reveal">
+          <h2>Thank You</h2>
+          <p>Terima kasih atas kunjungannya ✨</p>
+        </div>
+        <div class="cards-grid stagger reveal">
+          <div class="card-item glass">
+            <div class="icon">💌</div>
+            <h3>tinggalkan pesan</h3>
+            <p>Kamu boleh tulis sesuatu apapun yang ingin kamu sampaikan.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="message-section">
+        <div class="reveal">
+          <form class="message-form glass" id="messageForm">
+            <label for="msgText" class="form-label">Pesan</label>
+            <textarea id="msgText" name="message" class="form-textarea" rows="5" placeholder="Tulis sesuatu . . ." required></textarea>
+            <button type="submit" class="form-submit">Kirim</button>
+          </form>
+          <button class="form-back" onclick="showBackModal()">Kembali</button>
+        </div>
+      </section>
+
+      <div class="modal-overlay" id="backModal">
+        <div class="modal-box">
+          <p>Anda akan kembali ke halaman awal</p>
+          <div class="modal-actions">
+            <button class="modal-btn modal-btn-ya" onclick="location.href='index.html'">Ya</button>
+            <button class="modal-btn modal-btn-batal" onclick="hideBackModal()">Batal</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">✦ made especially for you ✦</footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

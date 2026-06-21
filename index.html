@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HALLO AMERTHA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #1a1a2e;
+      overflow-x: hidden;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: waterfall linear infinite;
+    }
+    @keyframes waterfall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 600px 400px at 10% 20%, rgba(255,209,220,0.6) 0%, transparent 100%),
+        radial-gradient(ellipse 500px 500px at 90% 80%, rgba(255,182,193,0.5) 0%, transparent 100%),
+        radial-gradient(ellipse 400px 400px at 50% 50%, rgba(248,200,220,0.3) 0%, transparent 100%),
+        radial-gradient(ellipse 300px 300px at 70% 10%, rgba(255,143,171,0.25) 0%, transparent 100%);
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 350px; height: 350px; background: rgba(255,209,220,0.55); top: -80px; left: -80px; animation: floatBlob 12s ease-in-out infinite; }
+    .blob-2 { width: 280px; height: 280px; background: rgba(255,182,193,0.45); bottom: -60px; right: -60px; animation: floatBlob 10s ease-in-out infinite reverse; }
+    .blob-3 { width: 200px; height: 200px; background: rgba(255,143,171,0.3); top: 50%; left: 50%; transform: translate(-50%, -50%); animation: floatBlob 14s ease-in-out infinite 2s; }
+    .blob-4 { width: 150px; height: 150px; background: rgba(248,200,220,0.45); top: 20%; right: 15%; animation: floatBlob 9s ease-in-out infinite 1s; }
+    .blob-5 { width: 180px; height: 180px; background: rgba(255,143,171,0.25); bottom: 25%; left: 10%; animation: floatBlob 11s ease-in-out infinite 3s; }
+    @keyframes floatBlob { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(40px, -40px) scale(1.1); } 66% { transform: translate(-20px, 30px) scale(0.95); } }
+
+    .hero h1 {
+      font-size: clamp(3rem, 12vw, 7rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #FFB6C1, #FF8FAB, #F8C8DC, #FFB6C1);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: heroTitleIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards, gradShift 8s ease-in-out infinite 1.2s;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    .hero h1::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.6) 45%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0.6) 55%, transparent 70%);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes heroTitleIn { 0% { opacity: 0; transform: scale(0.8) translateY(30px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes gradShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 300;
+      color: rgba(26, 26, 46, 0.4);
+      margin-top: 1.5rem;
+      letter-spacing: 0.15em;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: subtitleIn 0.8s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes subtitleIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+
+    .hero .btn-explore {
+      margin-top: 2.5rem;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 60px;
+      background: linear-gradient(135deg, #FFB6C1, #FF8FAB);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 40px rgba(255, 182, 193, 0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: btnIn 0.8s 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow: hidden;
+    }
+    .hero .btn-explore::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 60px;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .hero .btn-explore:hover::after { transform: translateX(100%); }
+    .hero .btn-explore:hover { box-shadow: 0 0 80px rgba(255, 182, 193, 0.7); transform: translateY(-3px) scale(1.05); }
+    @keyframes btnIn { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+
+    .hero-content {
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-content.hide-content {
+      opacity: 0;
+      transform: translateY(-30px) scale(0.95);
+    }
+
+    .btn-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 60px;
+      border: 2px solid rgba(255,182,193,0.3);
+      animation: ringPulse 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ringPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.4); opacity: 0; } }
+
+    /* ─── game emoji rain ─── */
+    .rain-emoji {
+      position: fixed;
+      top: 0;
+      z-index: 100;
+      pointer-events: auto;
+      cursor: pointer;
+      animation: rainFall linear forwards;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: filter 0.2s;
+    }
+    .rain-emoji:hover { filter: brightness(1.3); }
+    .rain-emoji.caught {
+      animation: emojiCatch 0.4s ease forwards !important;
+      pointer-events: none;
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+    }
+    @keyframes emojiCatch {
+      0% { transform: scale(1); opacity: 1; }
+      40% { transform: scale(1.8) rotate(30deg); opacity: 0.8; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* ─── loading screen ─── */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #fff 0%, #FFF5F7 50%, #fff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spiral {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: conic-gradient(#FFB6C1 0deg 36deg, #FF8FAB 36deg 72deg, #FFB6C1 72deg 108deg, #FF8FAB 108deg 144deg, #FFB6C1 144deg 180deg, #FF8FAB 180deg 216deg, #FFB6C1 216deg 252deg, #FF8FAB 252deg 288deg, #FFB6C1 288deg 324deg, #FF8FAB 324deg 360deg);
+      mask: radial-gradient(circle at center, transparent 35%, #000 38%);
+      -webkit-mask: radial-gradient(circle at center, transparent 35%, #000 38%);
+      animation: spinSpiral 1.5s linear infinite;
+    }
+    @keyframes spinSpiral {
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .loader-float {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+    .loader-float span {
+      font-size: 2rem;
+      animation: floatUp 1.5s ease-in-out infinite;
+    }
+    .loader-float span:nth-child(1) { animation-delay: 0s; }
+    .loader-float span:nth-child(2) { animation-delay: 0.2s; }
+    .loader-float span:nth-child(3) { animation-delay: 0.4s; }
+    .loader-float span:nth-child(4) { animation-delay: 0.6s; }
+    .loader-float span:nth-child(5) { animation-delay: 0.8s; }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); opacity: 0.4; }
+      50% { transform: translateY(-12px); opacity: 1; }
+    }
+
+    .counter {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+      text-align: center;
+      width: min(85%, 280px);
+      max-width: 320px;
+    }
+    .counter.show { opacity: 1; }
+
+    .capsule {
+      width: 100%;
+      height: 36px;
+      border-radius: 40px;
+      background: rgba(255,182,193,0.12);
+      border: 1px solid rgba(255,182,193,0.2);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 6px rgba(255,182,193,0.1);
+    }
+    .capsule-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 40px;
+      background: linear-gradient(90deg, #FFB6C1, #FF8FAB, #FF69B4, #FF1493, #D100D1, #FF8FAB, #FFB6C1);
+      background-size: 400% 100%;
+      animation: rgbShift 3s linear infinite;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .capsule-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: capsuleShimmer 2s ease-in-out infinite;
+    }
+    @keyframes capsuleShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    @keyframes rgbShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 400% 50%; }
+    }
+    .capsule-glow {
+      position: absolute;
+      top: 50%;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FF8FAB;
+      filter: blur(8px);
+      opacity: 0.6;
+      transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .capsule-label {
+      margin-top: 0.8rem;
+      font-size: clamp(0.8rem, 3vw, 1rem);
+      font-weight: 500;
+      color: rgba(26,26,46,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .capsule-label .deco {
+      font-size: 0.7rem;
+      opacity: 0.5;
+      animation: decoSpin 3s linear infinite;
+    }
+    .capsule-label .deco:nth-child(1) { animation-direction: normal; }
+    .capsule-label .deco:nth-child(3) { animation-direction: reverse; }
+    @keyframes decoSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.2); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader" id="loader">
+    <div style="position:relative;width:100px;height:100px;display:flex;align-items:center;justify-content:center">
+      <div class="loader-spiral" style="position:absolute;inset:0"></div>
+      <div style="width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#FFE4E9,#FFD1DC);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(255,182,193,0.25);position:relative;z-index:1"><span style="font-size:2.2rem">💗</span></div>
+    </div>
+    <div class="loader-float">
+      <span>🌸</span><span>✨</span><span>💗</span><span>⭐</span><span>🎀</span>
+    </div>
+  </div>
+
+  <div class="particles" id="particles"></div>
+  <div class="counter" id="counter">
+    <div class="capsule">
+      <div class="capsule-fill" id="capsuleFill"></div>
+      <div class="capsule-glow" id="capsuleGlow" style="right:-8px"></div>
+    </div>
+    <div class="capsule-label" id="capsuleLabel"><span class="deco">✦</span> tekan beberapa emoji untuk memulai <span class="deco">✦</span></div>
+  </div>
+
+  <section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+    <div class="hero-content">
+      <h1>Hallo<br>Amertha</h1>
+      <p class="subtitle">Welcome</p>
+    </div>
+    <button class="btn-explore" id="startBtn" onclick="startGame()">
+      Pencet Disini
+      <span class="btn-ring"></span>
+    </button>
+  </section>
+
+  <script>
+    // ─── hide loader on load ───
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').classList.add('hide'), 400);
+    });
+
+    // ─── background waterfall particles ───
+    const sym = ['✦', '✧', '⋆', '✿', '♡', '🌸', '⭐', '💗', '🎀', '◈'];
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const el = document.createElement('span');
+      el.className = 'particle';
+      el.textContent = sym[i % sym.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      el.style.animationDuration = (8 + Math.random() * 14) + 's';
+      el.style.animationDelay = (Math.random() * 10) + 's';
+      el.style.color = ['#FFB6C1','#FFD1DC','#FF8FAB','#F8C8DC'][Math.floor(Math.random() * 4)];
+      pc.appendChild(el);
+    }
+
+    // ─── game ───
+    const gameEmojis = ['🌸', '⭐', '💗', '✨', '🎀', '🌙', '✿', '♡', '💫', '🌈', '🍬', '🦋', '🌷', '🍭', '💎', '🌟'];
+    let caught = 0;
+    const total = 20;
+    let rainInterval;
+
+    function startGame() {
+      document.getElementById('startBtn').style.display = 'none';
+      document.querySelector('.hero-content').classList.add('hide-content');
+      document.querySelector('.counter').classList.add('show');
+      caught = 0;
+      updateCounter();
+
+      // rain emoji continuously
+      rainInterval = setInterval(spawnRainEmoji, 500);
+      for (let i = 0; i < 8; i++) setTimeout(spawnRainEmoji, i * 150);
+    }
+
+    function spawnRainEmoji() {
+      const el = document.createElement('div');
+      el.className = 'rain-emoji';
+      el.textContent = gameEmojis[Math.floor(Math.random() * gameEmojis.length)];
+      el.style.left = (3 + Math.random() * 94) + '%';
+      el.style.fontSize = (2.8 + Math.random() * 1.7) + 'rem';
+      el.style.animationDuration = (6 + Math.random() * 4) + 's';
+      el.addEventListener('click', () => catchRain(el));
+      document.body.appendChild(el);
+
+      // remove after it falls past screen
+      setTimeout(() => {
+        if (el.parentNode && !el.classList.contains('caught')) {
+          el.remove();
+        }
+      }, 7000);
+    }
+
+    function catchRain(el) {
+      if (el.classList.contains('caught')) return;
+      el.classList.add('caught');
+      caught++;
+      updateCounter();
+      setTimeout(() => el.remove(), 500);
+
+      if (caught >= total) {
+        clearInterval(rainInterval);
+        showLoader();
+        setTimeout(() => { window.location.href = 'explore.html'; }, 600);
+      }
+    }
+
+    function updateCounter() {
+      const pct = (caught / total) * 100;
+      document.getElementById('capsuleFill').style.width = pct + '%';
+      document.getElementById('capsuleGlow').style.right = `calc(${pct}% - 8px)`;
+      document.getElementById('capsuleLabel').innerHTML = caught >= total ? '✨ selesai! ✨' : '<span class="deco">✦</span> tekan beberapa emoji untuk memulai <span class="deco">✦</span>';
+    }
+
+    function showLoader() {
+      const l = document.getElementById('loader');
+      l.classList.remove('hide');
+    }
+
+    // ─── parallax ───
+    document.addEventListener('mousemove', (e) => {
+      const hero = document.querySelector('.hero');
+      const x = (e.clientX / window.innerWidth - 0.5) * 15;
+      const y = (e.clientY / window.innerHeight - 0.5) * 15;
+      hero.querySelectorAll('.blob').forEach(b => {
+        b.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+  </script>
+</body>
+</html>
